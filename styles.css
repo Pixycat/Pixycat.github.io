@@ -1201,6 +1201,121 @@ h1 {
   background: var(--mint);
 }
 
+.art-viewer {
+  width: min(1200px, calc(100% - 32px));
+  max-width: 1200px;
+  max-height: 96vh;
+  margin: auto;
+  padding: 18px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface-raised);
+  box-shadow: 8px 8px 0 var(--rose), 0 30px 100px rgba(0, 0, 0, 0.65);
+}
+
+.art-viewer::backdrop {
+  background: rgba(17, 12, 19, 0.88);
+  backdrop-filter: blur(3px);
+}
+
+.art-viewer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.art-viewer-title {
+  margin: 0;
+  color: var(--muted);
+  font-family: "DM Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.art-viewer-close,
+.art-viewer-nav {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  background: rgba(243, 234, 223, 0.06);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.art-viewer-close:hover,
+.art-viewer-nav:hover {
+  color: var(--paper);
+  background: var(--ink);
+}
+
+.art-viewer-stage {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 42px;
+  align-items: center;
+  gap: 14px;
+}
+
+.art-viewer-image {
+  display: block;
+  width: 100%;
+  max-height: min(78vh, 900px);
+  object-fit: contain;
+  object-position: center;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #0e0a10;
+}
+
+.art-viewer-caption {
+  margin: 12px 0 0;
+  color: var(--muted);
+  text-align: center;
+}
+
+img[role="button"] {
+  cursor: zoom-in;
+}
+
+img[role="button"]:focus-visible {
+  outline: 2px solid var(--blush);
+  outline-offset: -3px;
+}
+
+@media (max-width: 760px) {
+  .art-viewer {
+    width: calc(100% - 16px);
+    max-height: 98vh;
+    padding: 12px;
+  }
+
+  .art-viewer-stage {
+    grid-template-columns: 34px minmax(0, 1fr) 34px;
+    gap: 6px;
+  }
+
+  .art-viewer-image {
+    max-height: 78vh;
+  }
+
+  .art-viewer-close,
+  .art-viewer-nav {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+}
+
 footer {
   width: min(1180px, calc(100% - 64px));
   height: 130px;
