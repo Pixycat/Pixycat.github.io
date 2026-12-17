@@ -81,49 +81,118 @@ document.querySelectorAll(".storyboard-gallery").forEach((gallery) => {
   }
 });
 
-const artworkViewer = document.querySelector("#art-viewer");
+const artworkImages = [...document.querySelectorAll("img")];
+let artworkNavigationTimer;
 
-if (artworkViewer) {
-  const artwork = [...document.querySelectorAll(".art-grid figure img")].map((image) => {
-    const figure = image.closest("figure");
-    const caption = figure.querySelector("figcaption")?.textContent.trim() || image.alt;
+const artworkViewer = document.createElement("dialog");
+artworkViewer.className = "art-viewer";
+artworkViewer.setAttribute("aria-labelledby", "art-viewer-heading");
+artworkViewer.innerHTML = `
+  <div class="art-viewer-header">
+    <p class="art-viewer-title" id="art-viewer-heading">Artwork preview</p>
+    <button class="art-viewer-close" type="button" aria-label="Close artwork preview">×</button>
+  </div>
+  <div class="art-viewer-stage">
+    <button class="art-viewer-nav art-viewer-previous" type="button" aria-label="Previous artwork">‹</button>
+    <img class="art-viewer-image" alt="" />
+    <button class="art-viewer-nav art-viewer-next" type="button" aria-label="Next artwork">›</button>
+  </div>
+  <p class="art-viewer-caption" aria-live="polite"></p>
+`;
 
-    image.tabIndex = 0;
-    image.setAttribute("role", "button");
-    image.setAttribute(
-      "aria-label",
-      `${image.alt}. Double-click or press Enter or Space to view larger.`
-    );
-    image.title = "Double-click or press Enter to view larger";
+const describeArtwork = (image) =>
+  image.dataset.fullAlt ||
+  image.alt ||
+  image.closest(".category-card")?.querySelector("h3")?.textContent.trim() ||
+  "Artwork";
 
-    return { image, caption };
-  });
+const captionArtwork = (image) =>
+  image.closest("figure")?.querySelector("figcaption")?.textContent.trim() ||
+  image.dataset.label ||
+  image.closest(".category-card")?.querySelector("h3")?.textContent.trim() ||
+  describeArtwork(image);
+
+if (artworkImages.length) {
+  document.body.append(artworkViewer);
+
   const viewerImage = artworkViewer.querySelector(".art-viewer-image");
   const viewerCaption = artworkViewer.querySelector(".art-viewer-caption");
-  const closeButton = artworkViewer.querySelector(".art-viewer-close");
   let currentArtwork = 0;
 
-  const showArtwork = (index) => {
-    currentArtwork = (index + artwork.length) % artwork.length;
-    const current = artwork[currentArtwork];
+  artworkImages.forEach((image) => {
+    image.title ||= "Double-click to view larger";
 
-    viewerImage.src = current.image.currentSrc || current.image.src;
-    viewerImage.alt = current.image.alt;
-    viewerCaption.textContent = current.caption;
+    if (!image.closest("a, button")) {
+      image.tabIndex = 0;
+      image.setAttribute("role", "button");
+      image.setAttribute(
+        "aria-label",
+        `${describeArtwork(image)}. Double-click or press Enter or Space to view larger.`
+      );
+    }
+  });
+
+  const showArtwork = (index) => {
+    currentArtwork = (index + artworkImages.length) % artworkImages.length;
+    const image = artworkImages[currentArtwork];
+
+    viewerImage.src = image.currentSrc || image.src;
+    viewerImage.alt = describeArtwork(image);
+    viewerCaption.textContent = captionArtwork(image);
   };
 
-  artwork.forEach((item, index) => {
-    item.image.addEventListener("dblclick", (event) => {
-      event.preventDefault();
-      showArtwork(index);
-      artworkViewer.showModal();
-    });
+  const openArtwork = (image) => {
+    const index = artworkImages.indexOf(image);
+    if (index < 0) {
+      return;
+    }
 
-    item.image.addEventListener("keydown", (event) => {
+    showArtwork(index);
+    artworkViewer.showModal();
+  };
+
+  document.addEventListener(
+    "click",
+    (event) => {
+      const image = event.target instanceof Element ? event.target.closest("img") : null;
+      const anchor = image?.closest("a[href]");
+      if (!anchor) {
+        return;
+      }
+
+      event.preventDefault();
+      clearTimeout(artworkNavigationTimer);
+
+      if (event.detail === 1) {
+        const href = anchor.href;
+        artworkNavigationTimer = window.setTimeout(() => {
+          window.location.assign(href);
+        }, 280);
+      }
+    },
+    true
+  );
+
+  document.addEventListener("dblclick", (event) => {
+    const image = event.target instanceof HTMLImageElement ? event.target : null;
+    if (!image || !artworkImages.includes(image)) {
+      return;
+    }
+
+    event.preventDefault();
+    clearTimeout(artworkNavigationTimer);
+    openArtwork(image);
+  });
+
+  artworkImages.forEach((image) => {
+    if (image.closest("a, button")) {
+      return;
+    }
+
+    image.addEventListener("keydown", (event) => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        showArtwork(index);
-        artworkViewer.showModal();
+        openArtwork(image);
       }
     });
   });
@@ -134,7 +203,9 @@ if (artworkViewer) {
   artworkViewer.querySelector(".art-viewer-next").addEventListener("click", () => {
     showArtwork(currentArtwork + 1);
   });
-  closeButton.addEventListener("click", () => artworkViewer.close());
+  artworkViewer.querySelector(".art-viewer-close").addEventListener("click", () => {
+    artworkViewer.close();
+  });
   artworkViewer.addEventListener("click", (event) => {
     if (event.target === artworkViewer) {
       artworkViewer.close();
