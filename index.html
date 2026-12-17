@@ -5,34 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Pixycat is an Art Animation student creating character design, concept art, animation, storyboards, and posters."
+      content="Pixy is an Art Animation student creating character design, concept art, animation, storyboards, and posters."
     />
-    <meta property="og:title" content="Pixycat — Developer" />
+    <meta name="theme-color" content="#110c13" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pixy — Art Animation Portfolio" />
     <meta
       property="og:description"
-      content="Pixycat is an Art Animation student creating character design, concept art, animation, storyboards, and posters."
+      content="Pixy is an Art Animation student creating character design, concept art, animation, storyboards, and posters."
     />
     <meta property="og:image" content="assets/pfp.png" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="assets/pfp.png" />
-    <title>Pixycat — Art Animation Student</title>
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23171a1f'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-size='34' fill='%23f5f3ed'%3EP%3C/text%3E%3C/svg%3E" />
+    <title>Pixy — Art Animation Student</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='3' fill='%23110c13'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='monospace' font-size='34' fill='%23e86a4e'%3EP%3C/text%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Reenie+Beanie&family=Silkscreen:wght@400;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <div class="noise" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Skip to content</a>
 
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Pixycat home">
+      <a class="brand" href="#top" aria-label="Pixy home">
         <span class="brand-mark">P</span>
-        <span>pixycat</span>
+        <span>Pixy</span>
       </a>
+      <span class="header-location">Egypt, Cairo</span>
       <nav class="nav" aria-label="Main navigation">
         <a href="#work">Portfolio</a>
         <a href="#about">About</a>
@@ -41,9 +45,17 @@
     </header>
 
     <main id="top">
-      <section class="hero" aria-labelledby="hero-title">
+      <section class="hero" id="main-content" aria-labelledby="hero-title">
         <div class="hero-copy reveal">
           <p class="eyebrow"><span></span> Art Animation Student</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#work">
+              Explore my art
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M4 10h12M11 5l5 5-5 5" />
+              </svg>
+            </a>
+          </div>
           <h1 id="hero-title">
             I am an
             <span class="accent">Art Animation student.</span>
@@ -53,28 +65,46 @@
             design and concept art to animation, storyboards, posters, and
             everything in between.
           </p>
-          <div class="hero-actions">
-            <a class="button button-primary" href="#work">
-              Explore my art
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="M4 10h12M11 5l5 5-5 5" />
-              </svg>
+          <div class="hero-socials" aria-label="Social and contact links">
+            <a class="text-link" href="https://www.instagram.com/hufttypuffty/" target="_blank" rel="noreferrer">
+              Instagram <span aria-hidden="true">↗</span>
+            </a>
+            <a class="text-link" href="https://cara.app/home" target="_blank" rel="noreferrer">
+              Cara <span aria-hidden="true">↗</span>
             </a>
             <a class="text-link" href="https://github.com/Pixycat" target="_blank" rel="noreferrer">
-              GitHub
-              <span aria-hidden="true">↗</span>
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a class="text-link" href="mailto:HufftyPuyfftyy@gmail.com">
+              HufftyPuyfftyy@gmail.com
             </a>
           </div>
         </div>
 
-        <div class="hero-art reveal" aria-label="Abstract portrait illustration">
-          <div class="orbit orbit-one"></div>
-          <div class="orbit orbit-two"></div>
+        <div class="hero-art reveal">
+          <svg class="hero-star" viewBox="0 0 100 100" aria-hidden="true">
+            <path
+              class="hero-star-shadow"
+              d="M50 2 62 35 96 14 72 43 99 50 72 57 96 86 62 65 50 98 38 65 4 86 28 57 1 50 28 43 4 14 38 35Z"
+              transform="translate(4 4)"
+            />
+            <path
+              class="hero-star-face"
+              d="M50 2 62 35 96 14 72 43 99 50 72 57 96 86 62 65 50 98 38 65 4 86 28 57 1 50 28 43 4 14 38 35Z"
+            />
+            <path class="hero-star-detail" d="m50 22 7 21 21 7-21 7-7 21-7-21-21-7 21-7z" />
+            <path class="hero-star-glint" d="m50 32 4 14 14 4-14 4-4 14-4-14-14-4 14-4z" />
+          </svg>
+          <div class="calligraphic-linework" aria-hidden="true">
+            <span>✧</span><i></i><i></i><i></i><i></i><b>draw / dream / repeat</b>
+          </div>
           <div class="portrait">
-            <div class="portrait-glow"></div>
             <img
               src="assets/pfp.png"
-              alt="Pixycat"
+              alt="Red-haired character portrait by Pixy"
+              width="460"
+              height="460"
+              fetchpriority="high"
             />
           </div>
           <div class="floating-tag tag-top">
@@ -110,23 +140,21 @@
             </div>
           </a>
 
-          <a class="category-card reveal category-concept" href="concept-art.html">
+          <a class="category-card reveal category-concept category-tinted" href="concept-art.html">
             <div class="category-art">
-              <div class="concept-sun"></div>
-              <div class="concept-mountain mountain-one"></div>
-              <div class="concept-mountain mountain-two"></div>
+              <img src="assets/concept-illustration/twilight-mushroom-grove.png" alt="" loading="lazy" />
+              <div class="category-tint" aria-hidden="true"></div>
             </div>
             <div class="category-label">
-              <div><p>02</p><h3>Concept Art</h3></div>
+              <div><p>02</p><h3>Concept Art &amp; Illustration</h3></div>
               <span>↗</span>
             </div>
           </a>
 
-          <a class="category-card reveal category-animation" href="animation.html">
+          <a class="category-card reveal category-animation category-tinted" href="animation.html">
             <div class="category-art">
-              <div class="animation-frame frame-one"></div>
-              <div class="animation-frame frame-two"></div>
-              <div class="animation-frame frame-three"></div>
+              <img src="assets/animation/morphing-preview.jpg" alt="Mushroom character in a morphing animation scene" loading="lazy" decoding="async" />
+              <div class="category-tint" aria-hidden="true"></div>
             </div>
             <div class="category-label">
               <div><p>03</p><h3>Animation</h3></div>
@@ -134,11 +162,10 @@
             </div>
           </a>
 
-          <a class="category-card reveal category-storyboard" href="storyboards.html">
+          <a class="category-card reveal category-storyboard category-tinted" href="storyboards.html">
             <div class="category-art">
-              <div class="storyboard-grid">
-                <span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
+              <img src="assets/storyboards/storyboard-5-page-1.png" alt="Red storyboard page with a grid of dramatic illustrated panels" loading="lazy" decoding="async" />
+              <div class="category-tint" aria-hidden="true"></div>
             </div>
             <div class="category-label">
               <div><p>04</p><h3>Storyboards</h3></div>
@@ -146,10 +173,10 @@
             </div>
           </a>
 
-          <a class="category-card reveal category-posters" href="posters.html">
+          <a class="category-card reveal category-posters category-tinted" href="posters.html">
             <div class="category-art">
-              <div class="poster-shape"></div>
-              <div class="poster-type">PIX<br />EL</div>
+              <img src="assets/posters/motorcycle-poster.png" alt="Motorcycle poster showing a bike speeding through a desert" loading="lazy" decoding="async" />
+              <div class="category-tint" aria-hidden="true"></div>
             </div>
             <div class="category-label">
               <div><p>05</p><h3>Posters</h3></div>
@@ -157,34 +184,41 @@
             </div>
           </a>
 
-          <a class="category-card reveal category-other" href="illustration.html">
-            <div class="category-art">
-              <div class="other-circle"></div>
-              <div class="other-eye"></div>
-              <div class="other-star">✦</div>
-            </div>
-            <div class="category-label">
-              <div><p>06</p><h3>Illustration &amp; More</h3></div>
-              <span>↗</span>
-            </div>
-          </a>
         </div>
       </section>
 
       <section class="about" id="about" aria-labelledby="about-title">
         <div class="about-card reveal">
-          <p class="section-kicker">About me</p>
-          <h2 id="about-title">Learning through art.<br />Creating with curiosity.</h2>
-          <p>
-            I am an Art Animation student exploring visual storytelling across
-            characters, worlds, movement, and design.
-          </p>
-          <a class="button button-light" href="https://github.com/Pixycat" target="_blank" rel="noreferrer">
-            Let's work together
-            <svg viewBox="0 0 20 20" aria-hidden="true">
-              <path d="M4 10h12M11 5l5 5-5 5" />
-            </svg>
-          </a>
+          <div class="about-copy">
+            <p class="section-kicker">About me</p>
+            <h2 id="about-title">Learning through art.<br />Creating with curiosity.</h2>
+            <p>
+              I'm an Animation student with a passion for visual storytelling,
+              character design, and bringing ideas to life through animation. I
+              enjoy exploring different artistic styles and techniques, from 2D
+              and 3D animation to stop-motion and motion graphics.
+            </p>
+            <p>
+              I’m particularly interested in creating expressive characters,
+              imaginative environments, and visuals that communicate stories
+              and emotions. I enjoy being involved in every stage of the
+              creative process, from developing initial concepts and storyboards
+              to production and final editing.
+            </p>
+            <p>
+              I'm always eager to learn, experiment with new techniques, and
+              challenge myself creatively. My goal is to continue growing as
+              an artist and contribute to projects that bring unique ideas and
+              stories to life.
+            </p>
+          </div>
+          <nav class="about-art" aria-label="Portfolio folders">
+            <a class="about-folder-link" href="character-design.html">Character Design</a>
+            <a class="about-folder-link" href="concept-art.html">Concept Art &amp; Illustration</a>
+            <a class="about-folder-link" href="animation.html">Animation</a>
+            <a class="about-folder-link" href="storyboards.html">Storyboards</a>
+            <a class="about-folder-link" href="posters.html">Posters</a>
+          </nav>
         </div>
       </section>
     </main>
@@ -192,10 +226,13 @@
     <footer>
       <a class="brand footer-brand" href="#top">
         <span class="brand-mark">P</span>
-        <span>pixycat</span>
+        <span>Pixy</span>
       </a>
       <p>Designed with curiosity.</p>
-      <p>&copy; <span id="year"></span> Pixycat</p>
+      <div class="footer-meta">
+        <a href="https://github.com/Pixycat" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <p>&copy; <span id="year"></span> Pixy</p>
+      </div>
     </footer>
 
     <script src="script.js"></script>

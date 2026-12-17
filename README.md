@@ -1,6 +1,6 @@
-# Pixycat Portfolio
+# Pixy Portfolio
 
-Personal portfolio website for [Pixycat](https://github.com/Pixycat), published with GitHub Pages.
+Personal portfolio website for [Pixy](https://github.com/Pixycat), published with GitHub Pages.
 
 ## Local preview
 
