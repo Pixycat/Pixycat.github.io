@@ -53,6 +53,20 @@ document.querySelectorAll(".storyboard-gallery").forEach((gallery) => {
   });
 });
 
+document.querySelectorAll(".frame-gallery-toggle").forEach((button) => {
+  const frameGrid = document.getElementById(button.getAttribute("aria-controls"));
+  if (!frameGrid) {
+    return;
+  }
+
+  button.addEventListener("click", () => {
+    const expanded = button.getAttribute("aria-expanded") === "true";
+    button.setAttribute("aria-expanded", String(!expanded));
+    frameGrid.classList.toggle("is-expanded", !expanded);
+    button.textContent = expanded ? "Expand drawings" : "Shrink drawings";
+  });
+});
+
 const artworkEmail = "HufftyPuyfftyy@gmail.com";
 
 const createArtworkContact = (className) => {
@@ -64,7 +78,7 @@ const createArtworkContact = (className) => {
   return contactLink;
 };
 
-document.querySelectorAll(".art-grid figure").forEach((figure) => {
+document.querySelectorAll(".art-grid figure, .animation-project figure").forEach((figure) => {
   if (!figure.querySelector("img")) {
     return;
   }
